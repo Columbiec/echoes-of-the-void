@@ -156,7 +156,8 @@ function returnToHub() {
 function settle() {
   if (mode === 'result') return;
   const win = run.result === 'win';
-  const bump = win ? run.mission.bonus : 3;
+  const abandoned = run.result === 'abandoned';
+  const bump = win ? run.mission.bonus : abandoned ? 0 : 3;
   const newRecord = win && run.index === save.cleared;
   if (newRecord) save.cleared++;
   save.bank += run.fragments + bump;
@@ -167,10 +168,11 @@ function settle() {
   setMode('result');
   updateHud(true);
   if (win && !run.bossStarted) audio.play('win');
-  const title = save.cleared === MISSIONS.length && newRecord ? 'Архив восстановлен' : win ? 'Сигнал восстановлен' : 'Связь потеряна';
+  const title = save.cleared === MISSIONS.length && newRecord ? 'Архив восстановлен' : win ? 'Сигнал восстановлен' : abandoned ? 'Забег завершён' : 'Связь потеряна';
   const record = newRecord ? `\n\n«${run.mission.memory}»` : '';
+  const reward = abandoned ? '' : ` · ${win ? 'Премия' : 'Восстановление Эха'}: ${bump}`;
   showDialog('results', run.mission.name.toUpperCase(), title,
-    `Уничтожено целей: ${run.kills} · В банк: +${run.fragments + bump} ◇\nПодобрано: ${run.fragments} · ${win ? 'Премия' : 'Восстановление Эха'}: ${bump}${record}`,
+    `Уничтожено целей: ${run.kills} · В банк: +${run.fragments + bump} ◇\nПодобрано: ${run.fragments}${reward}${record}`,
     [button('Вернуться в хаб →', returnToHub, 'primary')]);
 }
 
@@ -188,7 +190,7 @@ function pause() {
   setMode('pause');
   showDialog('pause', 'СВЯЗЬ ПРИОСТАНОВЛЕНА', 'Пауза', 'Время и противники остановлены.',
     [button('Продолжить', resume, 'primary'), button('Завершить забег', () => {
-      run.result = 'loss';
+      run.result = 'abandoned';
       settle();
     })]);
 }
