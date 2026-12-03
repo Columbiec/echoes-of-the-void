@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e17">
+  <meta name="description" content="Браузерный roguelite-шутер. Верните шесть записей экипажа разрушенной космической станции.">
+  <title>Echoes of the Void</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <div class="shell" id="shell">
+    <header class="topbar">
+      <a class="brand" href="./"><img src="assets/icon.svg" alt="" width="34" height="34"><span>ECHOES<span class="brand-dim"> / OF THE VOID</span></span></a>
+      <nav class="utility" aria-label="Ссылки и настройки">
+        <a href="landing.html">Об игре ↗</a>
+        <button id="mute" type="button" aria-pressed="false">Звук вкл.</button>
+        <button id="fullscreen" type="button">Полный экран</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="hub">
+        <div class="hub-grid">
+          <div class="briefing">
+            <canvas id="preview" aria-hidden="true"></canvas>
+            <div class="briefing-copy">
+              <p class="eyebrow"><span class="dot"></span> СТАНЦИЯ «МНЕМОЗИНА»</p>
+              <h1>Echoes <span>of the Void</span></h1>
+              <p class="lede">Восстанови память экипажа. Каждый забег даёт фрагменты для постоянных улучшений.</p>
+              <div class="stats">
+                <div><small>ВОССТАНОВЛЕНО</small><strong id="records">0 / 6</strong></div>
+                <div><small>ФРАГМЕНТЫ</small><strong id="bank">0</strong></div>
+                <div><small>ЗАБЕГИ</small><strong id="run-count">0</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="route panel">
+            <div class="section-head"><h2>Сигналы станции</h2><span class="tag">6 ЗАПИСЕЙ</span></div>
+            <div id="missions" class="mission-list"></div>
+            <div class="mission-detail">
+              <p id="mission-info"></p>
+              <button id="launch" class="primary" type="button">Начать забег <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+
+        <section class="shop-section" aria-labelledby="shop-title">
+          <div class="section-head shop-head">
+            <div><h2 id="shop-title">Мастерская</h2><p>Купленные модули действуют во всех следующих забегах.</p></div>
+            <span class="tag" id="owned-count"></span>
+          </div>
+          <div class="shop-grid" id="shop"></div>
+          <p id="hub-message" class="status-text" role="status"></p>
+        </section>
+
+        <details id="archive" class="panel archive">
+          <summary>Архив экипажа <span id="archive-count"></span></summary>
+          <div id="memories"></div>
+        </details>
+      </section>
+
+      <section id="game" aria-label="Игровая арена" hidden>
+        <div class="hud">
+          <div class="hud-mission"><span class="eyebrow" id="sector"></span><strong id="signal"></strong></div>
+          <div><span class="label">ПРОЧНОСТЬ <b id="hp-value"></b></span><progress id="hp" value="100" max="100"></progress></div>
+          <div><span class="label">ВРЕМЯ ДО ЭВАКУАЦИИ</span><strong id="clock">05:00</strong></div>
+          <div><span class="label">ЦЕЛИ</span><strong id="quota"></strong></div>
+          <div><span class="label">ФРАГМЕНТЫ</span><strong id="fragments">0</strong></div>
+          <button type="button" id="pause">Пауза ⏸</button>
+        </div>
+        <div class="arena" id="arena">
+          <canvas id="canvas" aria-label="Поле боя"></canvas>
+          <div class="arena-banner" id="banner"></div>
+          <div class="boss-hud" id="boss-hud" hidden><label for="boss-hp">СТРАЖ ЯДРА</label><progress id="boss-hp"></progress></div>
+          <div class="overlay" id="overlay" hidden>
+            <div class="dialog panel" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+              <p class="eyebrow" id="dialog-kicker"></p>
+              <h2 id="dialog-title"></h2>
+              <p id="dialog-text"></p>
+              <div id="dialog-actions"></div>
+            </div>
+          </div>
+        </div>
+        <div class="controls game-controls">
+          <span><kbd>WASD</kbd> движение</span><span><kbd>ЛКМ</kbd> огонь</span><span><kbd>Пробел</kbd> <b id="dash-status">рывок готов</b></span><span><kbd>Esc</kbd> пауза</span>
+        </div>
+        <div class="touch-controls" aria-label="Сенсорное управление">
+          <div id="touch-move" class="touch-pad">Движение</div>
+          <button id="touch-dash" type="button">Рывок</button>
+          <div id="touch-aim" class="touch-pad">Огонь</div>
+        </div>
+      </section>
+    </main>
+    <footer><span>Echoes of the Void</span><span class="controls"><kbd>WASD</kbd> движение · <kbd>Мышь</kbd> прицел · <kbd>ЛКМ</kbd> огонь · <kbd>Пробел</kbd> рывок</span><a href="landing.html">Ванпейджер ↗</a></footer>
+  </div>
+</body>
+</html>
